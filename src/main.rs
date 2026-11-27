@@ -27,7 +27,17 @@ struct HeartRate {
 }
 
 async fn web_server(rx: Receiver<HeartRate>) -> Result<(), Box<dyn Error>> {
-    let root = warp::path::end().map(|| warp::reply::html(include_str!("../web/index.html")));
+    let root = warp::path::end().map(|| {
+    // 获取 exe 所在目录，拼接 index.html 路径
+    let exe_dir = std::env::current_exe()
+        .ok()
+        .and_then(|p| p.parent().map(|p| p.to_path_buf()))
+        .unwrap_or_else(|| std::path::PathBuf::from("."));
+    let html_path = exe_dir.join("index.html");
+    let html = std::fs::read_to_string(&html_path)
+        .unwrap_or_else(|_| format!("<h1>Error: index.html not found at {:?}</h1>", html_path));
+    warp::reply::html(html)
+});
     let heartrate = warp::path!("heartrate").then(move || {
         let mut rx = rx.clone();
         async move {
