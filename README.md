@@ -1,4 +1,4 @@
-当前fork已被篡改为支持小米手环4-7版本，且心跳样式可通过修改index.html进行编辑。将index.html与.exe文件放在同一目录下运行即可。
+当前fork的for-obs分支已被篡改为支持小米手环4-7版本，且心跳样式可通过修改index.html进行编辑。将下载并编辑index.html与.exe文件放在同一目录下运行即可。
 
 以下是原作者编写的。
 # MiBand Heart Rate for OBS
